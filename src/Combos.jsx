@@ -7,7 +7,6 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from "@heroicons/react/24/solid";
-import "./App2.css";
 import simg from "./assets/cbimg1.png";
 import simg2 from "./assets/cbimg2.png";
 import simg3 from "./assets/cbimg3.png";
@@ -75,9 +74,45 @@ function CartButton({ onToggle }) {
   const { state } = useCart();
   const count = state.items.reduce((s, i) => s + (i.qty || 0), 0);
   return (
-    <button className="cart-button" onClick={onToggle} aria-label="Open cart">
+    <button 
+      style={{
+        position: 'fixed',
+        bottom: '20px',
+        right: '20px',
+        width: '56px',
+        height: '56px',
+        borderRadius: '50%',
+        backgroundColor: '#0f5166',
+        color: 'white',
+        border: 'none',
+        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        cursor: 'pointer',
+        zIndex: 1000
+      }} 
+      onClick={onToggle} 
+      aria-label="Open cart"
+    >
       <ShoppingCartIcon style={{ width: 20, height: 20 }} />
-      <span className="cart-count">{count}</span>
+      {count > 0 && (
+        <span style={{
+          position: 'absolute',
+          top: '-5px',
+          right: '-5px',
+          backgroundColor: '#ff4757',
+          color: 'white',
+          borderRadius: '50%',
+          width: '20px',
+          height: '20px',
+          fontSize: '12px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontWeight: 'bold'
+        }}>{count}</span>
+      )}
     </button>
   );
 }
@@ -88,35 +123,141 @@ function CartPanel({ open, onClose }) {
   const subtotal = state.items.reduce((s, it) => s + it.price * it.qty, 0);
 
   return (
-    <div className={`cart-panel ${open ? "open" : ""}`} role="dialog" aria-hidden={!open}>
-      <div className="cart-panel-header">
-        <strong>Your Cart</strong>
-        <button onClick={onClose} className="cart-close">✕</button>
+    <div style={{
+      position: 'fixed',
+      top: 0,
+      right: open ? 0 : '-400px',
+      width: '400px',
+      height: '100vh',
+      backgroundColor: 'white',
+      boxShadow: '-4px 0 12px rgba(0,0,0,0.1)',
+      zIndex: 1001,
+      display: 'flex',
+      flexDirection: 'column',
+      transition: 'right 0.3s ease'
+    }} role="dialog" aria-hidden={!open}>
+      <div style={{
+        padding: '20px',
+        borderBottom: '1px solid #e6eef0',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+      }}>
+        <strong style={{ fontSize: '18px', color: '#1f2937' }}>Your Cart</strong>
+        <button 
+          onClick={onClose} 
+          style={{
+            background: 'none',
+            border: 'none',
+            fontSize: '24px',
+            cursor: 'pointer',
+            color: '#6b7280'
+          }}
+        >✕</button>
       </div>
 
-      <div className="cart-panel-body">
+      <div style={{
+        flex: 1,
+        overflowY: 'auto',
+        padding: '20px'
+      }}>
         {state.items.length === 0 ? (
-          <div className="cart-empty">Cart is empty</div>
+          <div style={{
+            textAlign: 'center',
+            color: '#6b7280',
+            marginTop: '50px'
+          }}>Cart is empty</div>
         ) : (
           state.items.map((it) => (
-            <div key={it.id} className="cart-item">
-              <div className="cart-item-info">
-                <div className="cart-item-title">{it.title}</div>
-                <div className="cart-item-price">₹{it.price.toFixed(2)}</div>
+            <div key={it.id} style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              padding: '15px 0',
+              borderBottom: '1px solid #f3f4f6'
+            }}>
+              <div style={{ flex: 1 }}>
+                <div style={{
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  color: '#1f2937',
+                  marginBottom: '4px'
+                }}>{it.title}</div>
+                <div style={{
+                  fontSize: '14px',
+                  color: '#0f5166',
+                  fontWeight: 'bold'
+                }}>₹{it.price.toFixed(2)}</div>
               </div>
-              <div className="cart-item-controls">
-                <button onClick={() => dispatch({ type: "DECREMENT", payload: { id: it.id } })}>−</button>
-                <span className="cart-item-qty">{it.qty}</span>
-                <button onClick={() => dispatch({ type: "INCREMENT", payload: { id: it.id } })}>+</button>
-                <button className="cart-item-remove" onClick={() => dispatch({ type: "REMOVE", payload: { id: it.id } })}>Remove</button>
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px'
+              }}>
+                <button 
+                  onClick={() => dispatch({ type: "DECREMENT", payload: { id: it.id } })}
+                  style={{
+                    width: '30px',
+                    height: '30px',
+                    borderRadius: '50%',
+                    border: '1px solid #d1d5db',
+                    backgroundColor: 'white',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                >−</button>
+                <span style={{
+                  minWidth: '30px',
+                  textAlign: 'center',
+                  fontWeight: 'bold'
+                }}>{it.qty}</span>
+                <button 
+                  onClick={() => dispatch({ type: "INCREMENT", payload: { id: it.id } })}
+                  style={{
+                    width: '30px',
+                    height: '30px',
+                    borderRadius: '50%',
+                    border: '1px solid #d1d5db',
+                    backgroundColor: 'white',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                >+</button>
+                <button 
+                  onClick={() => dispatch({ type: "REMOVE", payload: { id: it.id } })}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#ef4444',
+                    cursor: 'pointer',
+                    fontSize: '12px',
+                    textDecoration: 'underline'
+                  }}
+                >Remove</button>
               </div>
             </div>
           ))
         )}
       </div>
 
-      <div className="cart-panel-footer">
-        <div>Subtotal: <strong>₹{subtotal.toFixed(2)}</strong></div>
+      <div style={{
+        padding: '20px',
+        borderTop: '1px solid #e6eef0'
+      }}>
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          fontSize: '16px',
+          fontWeight: 'bold'
+        }}>
+          <span>Subtotal:</span>
+          <span>₹{subtotal.toFixed(2)}</span>
+        </div>
       </div>
     </div>
   );
@@ -335,39 +476,131 @@ function ProductCard({ p }) {
   const { dispatch } = useCart();
 
   return (
-    <div className="product-card card-hover">
-      <div className="product-img-wrap">
-        <img className="product-img" src={p.img} alt={p.title} />
-        <div className="offer-badge">{p.offer}</div>
+    <div style={{
+      backgroundColor: 'white',
+      borderRadius: '12px',
+      boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+      overflow: 'hidden',
+      transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+      cursor: 'pointer',
+      ':hover': {
+        transform: 'translateY(-2px)',
+        boxShadow: '0 4px 12px rgba(0,0,0,0.12)'
+      }
+    }}>
+      <div style={{
+        position: 'relative',
+        width: '100%',
+        height: '200px',
+        overflow: 'hidden'
+      }}>
+        <img src={p.img} alt={p.title} style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover'
+        }} />
+        <div style={{
+          position: 'absolute',
+          top: '10px',
+          left: '10px',
+          backgroundColor: '#ff4757',
+          color: 'white',
+          padding: '4px 8px',
+          borderRadius: '4px',
+          fontSize: '12px',
+          fontWeight: 'bold'
+        }}>{p.offer}</div>
       </div>
 
-      <div className="product-body">
-        <h3 className="product-title">{p.title}</h3>
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <span className="net-badge">Net Weight: {p.netWeight}</span>
+      <div style={{ padding: '16px' }}>
+        <h3 style={{
+          fontSize: '14px',
+          fontWeight: '600',
+          color: '#1f2937',
+          marginBottom: '8px',
+          lineHeight: '1.4',
+          display: '-webkit-box',
+          WebkitLineClamp: 2,
+          WebkitBoxOrient: 'vertical',
+          overflow: 'hidden'
+        }}>{p.title}</h3>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <span style={{
+            backgroundColor: '#f3f4f6',
+            color: '#6b7280',
+            padding: '4px 8px',
+            borderRadius: '4px',
+            fontSize: '12px'
+          }}>Net Weight: {p.netWeight}</span>
         </div>
 
-        <div className="product-bottom">
-          <div className="price-block">
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginTop: '12px'
+        }}>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px'
+          }}>
             {p.startFrom ? (
-              <div className="price-start">Start from ₹{p.price.toFixed(2)}</div>
+              <div style={{
+                color: '#0f5166',
+                fontSize: '16px',
+                fontWeight: 'bold'
+              }}>Start from ₹{p.price.toFixed(2)}</div>
             ) : (
               <>
-                {p.priceOld ? <div className="price-old">₹{p.priceOld.toFixed(2)}</div> : null}
-                <div className="price-new">₹{p.price.toFixed(2)}</div>
+                {p.priceOld && (
+                  <div style={{
+                    textDecoration: 'line-through',
+                    color: '#9ca3af',
+                    fontSize: '14px'
+                  }}>₹{p.priceOld.toFixed(2)}</div>
+                )}
+                <div style={{
+                  color: '#0f5166',
+                  fontSize: '18px',
+                  fontWeight: 'bold'
+                }}>₹{p.price.toFixed(2)}</div>
               </>
             )}
           </div>
 
-          <div className="product-actions">
+          <div style={{
+            display: 'flex',
+            gap: '8px'
+          }}>
             <button
-              className="btn-add"
+              style={{
+                backgroundColor: p.inStock ? '#0f5166' : '#d1d5db',
+                color: 'white',
+                border: 'none',
+                padding: '8px 16px',
+                borderRadius: '6px',
+                fontSize: '14px',
+                fontWeight: '600',
+                cursor: p.inStock ? 'pointer' : 'not-allowed',
+                transition: 'background-color 0.2s ease'
+              }}
               disabled={!p.inStock}
               onClick={() => dispatch({ type: "ADD_ITEM", payload: { id: p.id, title: p.title, price: p.price } })}
             >
               Add to Cart
             </button>
-            {p.actionStyle === "oos" && <button className="btn-oos" disabled>Out Of Stock</button>}
+            {p.actionStyle === "oos" && (
+              <button style={{
+                backgroundColor: '#d1d5db',
+                color: '#6b7280',
+                border: 'none',
+                padding: '8px 16px',
+                borderRadius: '6px',
+                fontSize: '14px',
+                cursor: 'not-allowed'
+              }} disabled>Out Of Stock</button>
+            )}
           </div>
         </div>
       </div>
@@ -379,9 +612,22 @@ function ProductCard({ p }) {
 function ProductGrid() {
   return (
     <section style={{ paddingTop: 24, paddingBottom: 24 }}>
-      <div className="category-section">
-        <h2 className="category-title">Combos</h2>
-        <div className="product-grid">
+      <div style={{
+        maxWidth: 1150,
+        margin: '0 auto',
+        padding: '0 16px'
+      }}>
+        <h2 style={{
+          fontSize: '24px',
+          fontWeight: 'bold',
+          color: '#1f2937',
+          marginBottom: '20px'
+        }}>Combos</h2>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+          gap: '20px'
+        }}>
           {products.map((p) => (
             <ProductCard key={p.id} p={p} />
           ))}
@@ -394,7 +640,15 @@ function ProductGrid() {
 // ---------------- FOOTER ----------------
 function Footer() {
   return (
-    <footer style={{ background: "#fff", padding: "20px 0", marginTop: 30, borderTop: "1px solid #e6eef0", color: "#6b7280", fontSize: 13, textAlign: "center" }}>
+    <footer style={{
+      background: "#fff",
+      padding: "20px 0",
+      marginTop: 30,
+      borderTop: "1px solid #e6eef0",
+      color: "#6b7280",
+      fontSize: 13,
+      textAlign: "center"
+    }}>
       <div style={{ maxWidth: 1150, margin: "0 auto", padding: "0 16px" }}>
         © {new Date().getFullYear()} NP Fish Company — sample UI
       </div>
@@ -422,4 +676,4 @@ function Combos() {
   );
 }
 
-export default Combos;
+export default Combos;

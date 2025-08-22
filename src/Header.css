@@ -4,9 +4,16 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: linear-gradient(90deg, #1565c0, #1e88e5); /* blue gradient */
-  padding: 10px 20px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  background: linear-gradient(90deg, #0d47a1, #1976d2); /* Deep Blue gradient */
+  padding: 12px 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: background 0.3s ease, padding 0.3s ease;
+}
+
+/* On scroll shrink effect */
+.header-container.scrolled {
+  background: linear-gradient(90deg, #1565c0, #1e88e5);
+  padding: 8px 20px;
 }
 
 /* ===== MAIN HEADER ===== */
@@ -14,7 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1550px;
+  max-width: 1450px;
   margin: auto;
 }
 
@@ -22,41 +29,54 @@
 .header-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .logo-img {
-  width: 45px;
-  height: 45px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   background: white;
   padding: 5px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: rotate(10deg) scale(1.05);
 }
 
 .brand-title {
-  font-size: 20px;
-  font-weight: bold;
+  font-size: 22px;
+  font-weight: 700;
   color: white;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+  font-family: "Poppins", sans-serif;
+  transition: color 0.3s ease;
 }
 
-/* ===== SEARCH BAR ===== */
+.brand-title:hover {
+  color: #ffeb3b;
+}
+
 /* ===== SEARCH BAR ===== */
 .search-bar {
   display: flex;
   align-items: center;
-  background: white;
+  background: #ffffff;
   border-radius: 25px;
-  padding: 2px 10px;
+  padding: 2px 12px;
   width: 280px;   /* default width */
-  height: 40px;
+  height: 42px;
   position: relative;
-  transition: width 0.3s ease; /* smooth expand */
+  transition: width 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
 }
 
 /* expand on focus */
 .search-bar:focus-within {
-  width: 400px;   /* expands when typing */
+  width: 420px;   /* expands when typing */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
 }
 
 .search-input {
@@ -64,7 +84,7 @@
   border: none;
   outline: none;
   padding: 8px 10px;
-  font-size: 14px;
+  font-size: 15px;
   border-radius: 25px;
   background: transparent;
   color: #333;
@@ -78,52 +98,117 @@
   background: none;
   border: none;
   cursor: pointer;
-  padding: 5px;
+  padding: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #1565c0;
+  transition: color 0.3s ease, transform 0.2s ease;
 }
 
+.search-btn:hover {
+  color: #0d47a1;
+  transform: scale(1.1);
+}
 
 /* ===== NAVIGATION LINKS ===== */
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 25px;
 }
 
 .header-link {
   color: white;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Roboto", sans-serif;
+}
+
+.header-link i {
+  font-size: 18px;
 }
 
 .header-link:hover {
   color: #ffeb3b;
+  transform: translateY(-2px);
 }
 
 .cart-icon {
-  font-size: 18px;
+  font-size: 20px;
+  position: relative;
 }
 
-/* ===== SEARCH RESULTS DROPDOWN ===== */
+.cart-icon::after {
+  content: "3"; /* Example: cart count */
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #ff3d00;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+
+/* === Search Bar Container === */
+.search-bar {
+  position: relative; /* ensures dropdown aligns with this container */
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 50px;
+  padding: 6px 14px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.15);
+  width: 380px;  /* set width of search bar */
+  max-width: 100%;
+}
+
+/* === Search Input === */
+.search-bar input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 15px;
+  background: transparent;
+  padding: 6px;
+}
+
+/* === Search Icon === */
+.search-bar button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #1565c0;
+}
+
+/* === Search Results Dropdown === */
 .search-results {
   position: absolute;
-  top: 100%; /* directly under search bar */
+  top: 110%;   /* just below the search bar */
   left: 0;
-  right: 0;
+  width: 25%; /* same width as the search bar */
   background: white;
-  color: black;
-  max-height: 200px;
+  color: #222;
+  max-height: 220px;
+  padding-left: 30px;
   overflow-y: auto;
-  margin-top: 5px;
-  border-radius: 8px;
-  box-shadow: 0px 4px 10px rgba(0,0,0,0.25);
+  margin-left: 450px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.25);
   z-index: 2000;
+  animation: dropdownFade 0.25s ease-in-out;
+  border: 1px solid #e3e8f0;
 }
 
+/* === Dropdown List === */
 .search-results ul {
   list-style: none;
   padding: 0;
@@ -131,10 +216,18 @@
 }
 
 .search-results li {
-  padding: 10px;
+  padding: 12px;
   cursor: pointer;
   border-bottom: 1px solid #eee;
-  font-size: 14px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s ease;
+}
+
+.search-results li i {
+  color: #1565c0;
 }
 
 .search-results li:hover {
@@ -143,7 +236,52 @@
 
 .no-results {
   text-align: center;
-  padding: 10px;
+  padding: 12px;
   color: gray;
   font-size: 14px;
+}
+
+/* === Animation === */
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 900px) {
+  .main-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .search-bar {
+    width: 100%;
+    max-width: 350px;
+  }
+  .header-nav {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-title {
+    font-size: 18px;
+  }
+  .search-bar {
+    width: 100%;
+  }
+  .header-link {
+    font-size: 14px;
+  }
 }

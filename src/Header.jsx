@@ -1,12 +1,7 @@
 import React, { useState } from "react";
+import { Home, ShoppingBag, Tag, Phone, User, LogIn, Search, ShoppingCart } from "lucide-react";
 import logo from "./assets/logo.png";
 import "./Header.css";
-import SeaFish from "./SeaFish";
-import Crabs from "./Crabs";
-import Prawns from "./Prawns";
-import Fillets_Slices from "./Fillets_Slices";
-import Combos from "./Combos";
-import Todays_Deals from "./Todays_Deals";
 
 export default function Header({ onSignInClick, user, onProfileClick }) {
   const [query, setQuery] = useState("");
@@ -30,39 +25,54 @@ export default function Header({ onSignInClick, user, onProfileClick }) {
 
   return (
     <div className="header-container">
-      <header className="main-header" style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'32px'}}>
-        <div className="header-left" style={{display:'flex',alignItems:'center',gap:'10px'}}>
+      <header className="main-header">
+        {/* Logo + Brand */}
+        <div className="header-left">
           <img src={logo} alt="NP Fish Company Logo" className="logo-img" />
           <div className="brand-title">NP Fish Company</div>
         </div>
 
-        <div style={{flex:1,display:'flex',justifyContent:'center'}}>
-          <div className="search-bar" style={{minWidth:'350px',maxWidth:'500px',width:'100%'}}>
-            <input
-              className="search-input"
-              type="text"
-              placeholder="Search products..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <button className="search-btn">🔍</button>
-          </div>
+        {/* Search Bar */}
+        <div className="search-bar">
+          <input
+            className="search-input"
+            type="text"
+            placeholder="Search fresh seafood..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <button className="search-btn">
+            <Search size={20} strokeWidth={2.5} />
+          </button>
         </div>
 
-        <nav className="header-nav" style={{display:'flex',alignItems:'center',gap:'24px'}}>
-          <a href="#" className="header-link">Home</a>
-          <a href="#" className="header-link">Shop</a>
-          <a href="#" className="header-link">Offers</a>
-          <a href="#" className="header-link">Contact</a>
+        {/* Navigation */}
+        <nav className="header-nav">
+          <a href="#" className="header-link"><Home size={18} /> Home</a>
+          <a href="#" className="header-link"><ShoppingBag size={18} /> Shop</a>
+          <a href="#" className="header-link"><Tag size={18} /> Offers</a>
+          <a href="#" className="header-link"><Phone size={18} /> Contact</a>
+          
+          {/* Profile / Sign-in */}
           {user ? (
-            <span className="header-link" style={{fontWeight:'bold',color:'#fff',cursor:'pointer'}} onClick={onProfileClick}>Welcome, {user}! (Profile)</span>
+            <span className="header-link profile-btn" onClick={onProfileClick}>
+              <User size={18} /> {user}
+            </span>
           ) : (
-            <a href="#" className="header-link" onClick={onSignInClick}>Sign In</a>
+            <a href="#" className="header-link" onClick={onSignInClick}>
+              <LogIn size={18} /> Sign In
+            </a>
           )}
+
+          {/* Cart */}
+          <a href="#" className="header-link cart-link">
+            <ShoppingCart size={20} />
+            <span className="cart-badge">3</span>
+          </a>
         </nav>
       </header>
 
-      {/* Filtered Results */}
+      {/* Search Results */}
       {query && (
         <div className="search-results">
           {filteredProducts.length > 0 ? (
@@ -70,7 +80,7 @@ export default function Header({ onSignInClick, user, onProfileClick }) {
               <p key={index}>{item}</p>
             ))
           ) : (
-            <p>No products found</p>
+            <p className="no-results">No products found</p>
           )}
         </div>
       )}

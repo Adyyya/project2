@@ -17,6 +17,7 @@ import simg6 from "./assets/cbimg6.png";
 import simg7 from "./assets/simg7.png";
 import simg8 from "./assets/fimg8.png";
 import simg9 from "./assets/simg9.png";
+import Header from "./Header";
 
 // ---------------- CART CONTEXT ----------------
 const CartContext = React.createContext({ state: { items: [] }, dispatch: () => {} });
@@ -369,13 +370,16 @@ function Todays_Deals() {
 
   return (
     <BrowserRouter>
+     <Header/>
       <CartProvider>
         <>
+        
           <style>{globalCSS}</style>
           <CategoryBar />
           <ProductGrid />
           <CartButton onToggle={() => setCartOpen((s) => !s)} />
           <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />
+           
           <Footer />
         </>
       </CartProvider>

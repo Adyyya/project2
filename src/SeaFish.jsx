@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Link, BrowserRouter } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   MagnifyingGlassIcon,
   UserIcon,
@@ -7,16 +7,16 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from "@heroicons/react/24/solid";
-import "./App2.css";
 import simg from "./assets/simg.png";
 import simg2 from "./assets/simg2.png";
 import simg3 from "./assets/simg3.jpg";
-import simg4 from "./assets/simg4.png"; 
+import simg4 from "./assets/simg4.png";
 import simg5 from "./assets/simg5.png";
 import simg6 from "./assets/simg6.png";
 import simg7 from "./assets/simg7.png";
 import simg8 from "./assets/simg8.png";
 import simg9 from "./assets/simg9.png";
+import Header from "./Header";
 
 // ---------------- CART CONTEXT ----------------
 const CartContext = React.createContext({ state: { items: [] }, dispatch: () => {} });
@@ -72,9 +72,41 @@ function CartButton({ onToggle }) {
   const { state } = useCart();
   const count = state.items.reduce((s, i) => s + (i.qty || 0), 0);
   return (
-    <button className="cart-button" onClick={onToggle} aria-label="Open cart">
+    <button
+      onClick={onToggle}
+      aria-label="Open cart"
+      style={{
+        position: "fixed",
+        bottom: 20,
+        right: 20,
+        background: "#0f766e",
+        color: "#fff",
+        border: "none",
+        padding: "10px 14px",
+        borderRadius: "50%",
+        boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
+        cursor: "pointer",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
       <ShoppingCartIcon style={{ width: 20, height: 20 }} />
-      <span className="cart-count">{count}</span>
+      <span
+        style={{
+          position: "absolute",
+          top: 8,
+          right: 6,
+          background: "#f43f5e",
+          color: "#fff",
+          fontSize: 11,
+          fontWeight: "bold",
+          padding: "2px 5px",
+          borderRadius: "50%",
+        }}
+      >
+        {count}
+      </span>
     </button>
   );
 }
@@ -85,207 +117,101 @@ function CartPanel({ open, onClose }) {
   const subtotal = state.items.reduce((s, it) => s + it.price * it.qty, 0);
 
   return (
-    <div className={`cart-panel ${open ? "open" : ""}`} role="dialog" aria-hidden={!open}>
-      <div className="cart-panel-header">
+    <div
+      role="dialog"
+      aria-hidden={!open}
+      style={{
+        position: "fixed",
+        top: 0,
+        right: open ? 0 : "-100%",
+        width: 340,
+        height: "100%",
+        background: "#fff",
+        boxShadow: "-4px 0 12px rgba(0,0,0,0.15)",
+        display: "flex",
+        flexDirection: "column",
+        transition: "right 0.3s ease",
+        zIndex: 1000,
+      }}
+    >
+      {/* Header */}
+      <div
+        style={{
+          padding: 16,
+          borderBottom: "1px solid #e6eef0",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          fontWeight: "bold",
+        }}
+      >
         <strong>Your Cart</strong>
-        <button onClick={onClose} className="cart-close">✕</button>
+        <button
+          onClick={onClose}
+          style={{ border: "none", background: "transparent", fontSize: 18, cursor: "pointer" }}
+        >
+          ✕
+        </button>
       </div>
 
-      <div className="cart-panel-body">
+      {/* Body */}
+      <div style={{ flex: 1, padding: 12, overflowY: "auto" }}>
         {state.items.length === 0 ? (
-          <div className="cart-empty">Cart is empty</div>
+          <div style={{ textAlign: "center", color: "#6b7280", marginTop: 40 }}>Cart is empty</div>
         ) : (
           state.items.map((it) => (
-            <div key={it.id} className="cart-item">
-              <div className="cart-item-info">
-                <div className="cart-item-title">{it.title}</div>
-                <div className="cart-item-price">₹{it.price.toFixed(2)}</div>
+            <div
+              key={it.id}
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: 14,
+                borderBottom: "1px solid #f1f5f9",
+                paddingBottom: 8,
+              }}
+            >
+              <div>
+                <div style={{ fontSize: 14, fontWeight: 600 }}>{it.title}</div>
+                <div style={{ fontSize: 13, color: "#374151" }}>₹{it.price.toFixed(2)}</div>
               </div>
-              <div className="cart-item-controls">
-                <button onClick={() => dispatch({ type: "DECREMENT", payload: { id: it.id } })}>−</button>
-                <span className="cart-item-qty">{it.qty}</span>
-                <button onClick={() => dispatch({ type: "INCREMENT", payload: { id: it.id } })}>+</button>
-                <button className="cart-item-remove" onClick={() => dispatch({ type: "REMOVE", payload: { id: it.id } })}>Remove</button>
+              <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                <button onClick={() => dispatch({ type: "DECREMENT", payload: { id: it.id } })}>
+                  −
+                </button>
+                <span>{it.qty}</span>
+                <button onClick={() => dispatch({ type: "INCREMENT", payload: { id: it.id } })}>
+                  +
+                </button>
+                <button
+                  onClick={() => dispatch({ type: "REMOVE", payload: { id: it.id } })}
+                  style={{
+                    color: "#f43f5e",
+                    border: "none",
+                    background: "transparent",
+                    fontSize: 12,
+                    cursor: "pointer",
+                  }}
+                >
+                  Remove
+                </button>
               </div>
             </div>
           ))
         )}
       </div>
 
-      <div className="cart-panel-footer">
-        <div>Subtotal: <strong>₹{subtotal.toFixed(2)}</strong></div>
-      </div>
-    </div>
-  );
-}
-
-// ---------------- DATA ----------------
-const categories = [];
-
-const products = [
-  {
-    id: 1,
-    title: "Seer Fish / Vanjaram / Nei Meen",
-    netWeight: "340 - 390 gms",
-    price: 299,
-    priceOld: 349,
-    startFrom:false,
-    action: "Customize",
-    actionStyle: "customize",
-    offer: "17% Offer",
-    img: simg,
-    inStock: true,
-  },
-  {
-    id: 2,
-    title: "Lady Fish / Kilangan",
-    netWeight: "280 - 360 gms",
-    price: 409,
-    priceOld: 459,
-    action: "Add to Cart",
-    actionStyle: "add",
-    offer: "11% Offer",
-    img: simg2,
-    inStock: true,
-  },
-  {
-    id: 3,
-    title: "Sankara / Pink Perch",
-    netWeight: "480 - 520 gms",
-    price: 399,
-    priceOld: 454,
-    action: "Add to Cart",
-    actionStyle: "add",
-    offer: "12% Offer",
-    img: simg3,
-    inStock: true,
-  },
-  {
-    id: 4,
-    title: "Blue Crab / Nandu ( Cleaned )",
-    netWeight: "300 - 400 gms",
-    price: 249,
-    priceOld: null,
-    action: "Add to Cart",
-    actionStyle: "add",
-    offer: "8% Offer",
-    img: simg4,
-    inStock: true,
-  },
-  {
-    id: 5,
-    title: "Anchovy / Nethili / Netholi",
-    netWeight: "600 - 720 gms",
-    price: 419,
-    priceOld: 489,
-    action: "Customize",
-    actionStyle: "customize",
-    offer: "14% Offer",
-    img: simg5,
-    inStock: true,
-  },
-  {
-    id: 6,
-    title: "Milk Shark / Paal Sura",
-    netWeight: "400 - 500 gms",
-    price: 199,
-    priceOld: 499,
-    action: "Add to Cart",
-    actionStyle: "add",
-    offer: "19% Offer",
-    img: simg6,
-    inStock: true,
-  },
-  {
-    id: 7,
-    title: "Korali slice",
-    netWeight: "400 - 500 gms",
-    price: 199,
-    priceOld: 239,
-    action: "Add to Cart",
-    actionStyle: "add",
-    offer: "2% Offer",
-    img: simg7,
-    inStock: true,
-  },
-  {
-    id: 8,
-    title: "Emperor / Vilaimeen",
-    netWeight: "400 - 500 gms",
-    price: 199,
-    priceOld: 249,
-    action: "Add to Cart",
-    actionStyle: "add",
-    offer: "4% Offer",
-    img: simg8,
-    inStock: true,
-  },
-  {
-    id: 9,
-    title: "Black Pomfret / Karuppu vavval",
-    netWeight: "400 - 500 gms",
-    price: 199,
-    priceOld: 299,
-    action: "Add to Cart",
-    actionStyle: "add",
-    offer: "6% Offer",
-    img: simg9,
-    inStock: true,
-  },
-  
-];
-
-// ---------------- GLOBAL STYLES ----------------
-const globalCSS = `
-  body { background: #f6faf8; margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: #1f2937; }
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-`;
-
-// ---------------- CATEGORY BAR ----------------
-function CategoryBar() {
-  const scrollerRef = useRef(null);
-  const scrollBy = (distance) => {
-    if (!scrollerRef.current) return;
-    scrollerRef.current.scrollBy({ left: distance, behavior: "smooth" });
-  };
-
-  return (
-    <div style={{ background: "#fff", padding: "14px 0", borderBottom: "1px solid #e6eef0" }}>
-      <div style={{ maxWidth: 1150, margin: "0 auto", padding: "0 16px" }}>
-        <div style={{ position: "relative" }}>
-          <button
-            onClick={() => scrollBy(-300)}
-            style={{
-              position: "absolute", left: -12, top: "50%", transform: "translateY(-50%)",
-              zIndex: 5, width: 36, height: 36, borderRadius: "50%", border: "1px solid rgba(0,0,0,0.06)",
-              background: "#fff", boxShadow: "0 2px 6px rgba(0,0,0,0.08)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer",
-            }}
-            aria-label="scroll-left"
-          >
-            <ChevronLeftIcon style={{ width: 18, height: 18, color: "#0a2540" }} />
-          </button>
-
-          <button
-            onClick={() => scrollBy(300)}
-            style={{
-              position: "absolute", right: -12, top: "50%", transform: "translateY(-50%)",
-              zIndex: 5, width: 36, height: 36, borderRadius: "50%", border: "1px solid rgba(0,0,0,0.06)",
-              background: "#fff", boxShadow: "0 2px 6px rgba(0,0,0,0.08)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer",
-            }}
-            aria-label="scroll-right"
-          >
-            <ChevronRightIcon style={{ width: 18, height: 18, color: "#0a2540" }} />
-          </button>
-
-          <div ref={scrollerRef} style={{ display: "flex", gap: 12, overflowX: "auto", padding: "6px 4px", alignItems: "center" }} className="no-scrollbar">
-           {categories.map((c) => (
-             <Link key={c.label} to={c.link} style={{ minWidth: 120, flexShrink: 0, background: "#fff", borderRadius: 8, boxShadow: "0 2px 6px rgba(0,0,0,0.06)", padding: 12, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-               <img src={c.img} alt={c.label} style={{ width: 48, height: 48, objectFit: "contain", marginBottom: 8 }} />
-               <div style={{ fontSize: 13, fontWeight: 600, color: "#0f5166" }}>{c.label}</div>
-             </Link>
-           ))}
-          </div>
-        </div>
+      {/* Footer */}
+      <div
+        style={{
+          borderTop: "1px solid #e6eef0",
+          padding: 14,
+          fontSize: 14,
+          fontWeight: 600,
+          textAlign: "right",
+        }}
+      >
+        Subtotal: <strong>₹{subtotal.toFixed(2)}</strong>
       </div>
     </div>
   );
@@ -296,40 +222,84 @@ function ProductCard({ p }) {
   const { dispatch } = useCart();
 
   return (
-    <div className="product-card card-hover">
-      <div className="product-img-wrap">
-        <img className="product-img" src={p.img} alt={p.title} />
-        <div className="offer-badge">{p.offer}</div>
+    <div
+      style={{
+        background: "#fff",
+        borderRadius: 10,
+        boxShadow: "0 2px 6px rgba(0,0,0,0.08)",
+        overflow: "hidden",
+        display: "flex",
+        flexDirection: "column",
+        transition: "transform 0.2s ease, box-shadow 0.2s ease",
+      }}
+    >
+      <div style={{ position: "relative" }}>
+        <img src={p.img} alt={p.title} style={{ width: "100%", height: 200, objectFit: "cover" }} />
+        <div
+          style={{
+            position: "absolute",
+            top: 8,
+            left: 8,
+            background: "#f43f5e",
+            color: "#fff",
+            padding: "4px 8px",
+            fontSize: 12,
+            borderRadius: 4,
+          }}
+        >
+          {p.offer}
+        </div>
       </div>
 
-      <div className="product-body">
-        <h3 className="product-title">{p.title}</h3>
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <span className="net-badge">Net Weight: {p.netWeight}</span>
-        </div>
+      <div style={{ padding: 12, flex: 1, display: "flex", flexDirection: "column" }}>
+        <h3 style={{ fontSize: 15, fontWeight: 600, marginBottom: 8 }}>{p.title}</h3>
+        <span
+          style={{
+            background: "#e0f2fe",
+            color: "#0369a1",
+            padding: "2px 6px",
+            fontSize: 12,
+            borderRadius: 4,
+          }}
+        >
+          Net Weight: {p.netWeight}
+        </span>
 
-        <div className="product-bottom">
-          <div className="price-block">
-            {p.startFrom ? (
-              <div className="price-start">Start from ₹{p.price.toFixed(2)}</div>
-            ) : (
-              <>
-                {p.priceOld ? <div className="price-old">₹{p.priceOld.toFixed(2)}</div> : null}
-                <div className="price-new">₹{p.price.toFixed(2)}</div>
-              </>
+        <div
+          style={{
+            marginTop: "auto",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            {p.priceOld && (
+              <div style={{ textDecoration: "line-through", fontSize: 13, color: "#9ca3af" }}>
+                ₹{p.priceOld.toFixed(2)}
+              </div>
             )}
+            <div style={{ fontSize: 16, fontWeight: "bold", color: "#0a2540" }}>
+              ₹{p.price.toFixed(2)}
+            </div>
           </div>
 
-          <div className="product-actions">
-            <button
-              className="btn-add"
-              disabled={!p.inStock}
-              onClick={() => dispatch({ type: "ADD_ITEM", payload: { id: p.id, title: p.title, price: p.price } })}
-            >
-              Add to Cart
-            </button>
-            {p.actionStyle === "oos" && <button className="btn-oos" disabled>Out Of Stock</button>}
-          </div>
+          <button
+            style={{
+              padding: "6px 12px",
+              borderRadius: 6,
+              background: "#0f766e",
+              color: "#fff",
+              fontSize: 13,
+              border: "none",
+              cursor: "pointer",
+            }}
+            onClick={() =>
+              dispatch({ type: "ADD_ITEM", payload: { id: p.id, title: p.title, price: p.price } })
+            }
+          >
+            Add to Cart
+          </button>
         </div>
       </div>
     </div>
@@ -337,16 +307,20 @@ function ProductCard({ p }) {
 }
 
 // ---------------- PRODUCT GRID ----------------
-function ProductGrid() {
+function ProductGrid({ products }) {
   return (
-    <section style={{ paddingTop: 24, paddingBottom: 24 }}>
-      <div className="category-section">
-        <h2 className="category-title">SEA FISH</h2>
-        <div className="product-grid">
-          {products.map((p) => (
-            <ProductCard key={p.id} p={p} />
-          ))}
-        </div>
+    <section style={{ padding: "24px 16px" }}>
+      <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 16, color: "#0a2540" }}>SEA FISH</h2>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 1fr)", // fixed 3 per row
+          gap: 18,
+        }}
+      >
+        {products.map((p) => (
+          <ProductCard key={p.id} p={p} />
+        ))}
       </div>
     </section>
   );
@@ -355,31 +329,50 @@ function ProductGrid() {
 // ---------------- FOOTER ----------------
 function Footer() {
   return (
-    <footer style={{ background: "#fff", padding: "20px 0", marginTop: 30, borderTop: "1px solid #e6eef0", color: "#6b7280", fontSize: 13, textAlign: "center" }}>
-      <div style={{ maxWidth: 1150, margin: "0 auto", padding: "0 16px" }}>
-        © {new Date().getFullYear()} NP Fish Company — sample UI
-      </div>
+    <footer
+      style={{
+        background: "#fff",
+        padding: "20px 0",
+        marginTop: 30,
+        borderTop: "1px solid #e6eef0",
+        color: "#6b7280",
+        fontSize: 13,
+        textAlign: "center",
+      }}
+    >
+      © {new Date().getFullYear()} NP Fish Company — sample UI
     </footer>
   );
 }
+
+// ---------------- DATA ----------------
+const products = [
+  { id: 1, title: "Seer Fish", netWeight: "340 - 390 gms", price: 299, priceOld: 349, offer: "17% Offer", img: simg, inStock: true },
+  { id: 2, title: "Lady Fish", netWeight: "280 - 360 gms", price: 409, priceOld: 459, offer: "11% Offer", img: simg2, inStock: true },
+  { id: 3, title: "Sankara", netWeight: "480 - 520 gms", price: 399, priceOld: 454, offer: "12% Offer", img: simg3, inStock: true },
+  { id: 4, title: "Blue Crab", netWeight: "300 - 400 gms", price: 249, offer: "8% Offer", img: simg4, inStock: true },
+  { id: 5, title: "Anchovy", netWeight: "600 - 720 gms", price: 419, priceOld: 489, offer: "14% Offer", img: simg5, inStock: true },
+  { id: 6, title: "Milk Shark", netWeight: "400 - 500 gms", price: 199, priceOld: 499, offer: "19% Offer", img: simg6, inStock: true },
+  { id: 7, title: "Korali Slice", netWeight: "400 - 500 gms", price: 199, priceOld: 239, offer: "2% Offer", img: simg7, inStock: true },
+  { id: 8, title: "Emperor", netWeight: "400 - 500 gms", price: 199, priceOld: 249, offer: "4% Offer", img: simg8, inStock: true },
+  { id: 9, title: "Black Pomfret", netWeight: "400 - 500 gms", price: 199, priceOld: 299, offer: "6% Offer", img: simg9, inStock: true },
+];
 
 // ---------------- MAIN APP ----------------
 function SeaFish() {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
-    <BrowserRouter>
-      <CartProvider>
-        <>
-          <style>{globalCSS}</style>
-          <CategoryBar />
-          <ProductGrid />
-          <CartButton onToggle={() => setCartOpen((s) => !s)} />
-          <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />
-          <Footer />
-        </>
-      </CartProvider>
-    </BrowserRouter>
+    <CartProvider>
+      <>
+        {/* ✅ Fixed: Header goes here */}
+        <Header />
+        <ProductGrid products={products} />
+        <CartButton onToggle={() => setCartOpen((s) => !s)} />
+        <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />
+        <Footer />
+      </>
+    </CartProvider>
   );
 }
 

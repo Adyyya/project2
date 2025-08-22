@@ -33,10 +33,11 @@ const categories = [
   { label: 'DRY FISH', img: dryfish },
 ];
 
-function Home({ onSignInClick, user, onProfileClick }) {
+function Home({ onSignInClick, user, onProfileClick, onCategoryClick }) {
   const categoryMenuRef = React.useRef(null);
   const banners = [banner4, banner3];
   const [currentBanner, setCurrentBanner] = useState(0);
+  
   useEffect(() => {
     const timer = setTimeout(() => {
       setCurrentBanner((prev) => (prev + 1) % banners.length);
@@ -77,10 +78,12 @@ function Home({ onSignInClick, user, onProfileClick }) {
           📞 9047011110 | 🚚 120 Minutes Delivery
         </span>
       </div> */}
+      
       {/* Header with user */}
-  <Header onSignInClick={onSignInClick} user={user} onProfileClick={onProfileClick} />
-      {/* Category Menu */}
-      <div className="category-menu-wrapper">
+      <Header onSignInClick={onSignInClick} user={user} onProfileClick={onProfileClick} />
+      
+      {/* Category Menu  if want you can add the this */}
+      {/* <div className="category-menu-wrapper">
         <button
           className="category-slider-btn left"
           onClick={() => slideCategoryMenu('left')}
@@ -103,7 +106,7 @@ function Home({ onSignInClick, user, onProfileClick }) {
         >
           &gt;
         </button>
-      </div>
+      </div> */}
 
       {/* Hero Section (Image Slider) */}
       <section className="hero-slider-section">
@@ -132,16 +135,22 @@ function Home({ onSignInClick, user, onProfileClick }) {
 
       {/* Shop by Category Section */}
       <section className="shop-category">
-        <h2 style={{color:'#2e7d32',fontWeight:600,marginBottom:'32px',fontSize:'2rem',letterSpacing:'1px'}}>SHOP BY CATEGORY</h2>
+        <h2 style={{color:'#62ff6aff',fontWeight:600,marginBottom:'32px',fontSize:'2rem',letterSpacing:'1px'}}>SHOP BY CATEGORY</h2>
         <div className="shop-category-list">
           {categories.map((cat, idx) => (
-            <div className="shop-category-card" key={idx}>
+            <div 
+              className="shop-category-card" 
+              key={idx}
+              onClick={() => onCategoryClick(cat.label)}
+              style={{ cursor: 'pointer' }}
+            >
               <img src={cat.img} alt={cat.label} />
               <div className="shop-category-label">{cat.label}</div>
             </div>
           ))}
         </div>
       </section>
+      
       {/* Hero Banner */}
       <section className="hero-banner">
         <div className="hero-banner-content">
@@ -182,7 +191,6 @@ function Home({ onSignInClick, user, onProfileClick }) {
         </div>
       </section>
 
-
       {/* About Us Section */}
       <section className="about-section">
         <div className="about-content-wrapper">
@@ -211,12 +219,12 @@ function Home({ onSignInClick, user, onProfileClick }) {
         <div className="reviews-list">
           <div className="review-card">
             ⭐⭐⭐⭐⭐
-            <p>“Freshest fish I’ve ever had, delivery on time!”</p>
+            <p>"Freshest fish I've ever had, delivery on time!"</p>
             <span>- Rajesh</span>
           </div>
           <div className="review-card">
             ⭐⭐⭐⭐⭐
-            <p>“Very tasty and clean cuts. Highly recommended.”</p>
+            <p>"Very tasty and clean cuts. Highly recommended."</p>
             <span>- Priya</span>
           </div>
         </div>
