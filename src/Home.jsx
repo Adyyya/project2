@@ -1,6 +1,6 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Home.css';
-import logo from './assets/logo.png';
 import banner4 from './assets/banner4.jpg';
 import banner3 from './assets/banner2.jpg';
 import img1 from './assets/img1.jpg';
@@ -33,7 +33,8 @@ const categories = [
   { label: 'DRY FISH', img: dryfish },
 ];
 
-function Home({ onSignInClick, user, onProfileClick, onCategoryClick }) {
+function Home({ user }) {
+  const navigate = useNavigate();
   const categoryMenuRef = React.useRef(null);
   const banners = [banner4, banner3];
   const [currentBanner, setCurrentBanner] = useState(0);
@@ -44,6 +45,23 @@ function Home({ onSignInClick, user, onProfileClick, onCategoryClick }) {
     }, 3500);
     return () => clearTimeout(timer);
   }, [currentBanner, banners.length]);
+
+  const handleCategoryClick = (categoryLabel) => {
+    // Map category labels to route paths
+    const categoryRoutes = {
+      'SEA FISH': '/seafish',
+      'FRESHWATER FISH': '/freshwaterfish',
+      'CRABS': '/crabs',
+      'PRAWNS': '/prawns',
+      'FILLETS & SLICES': '/fillets-slices',
+      'COMBOS': '/combos',
+      'TODAY DEALS': '/todays-deals',
+      'LOBSTERS': '/lobsters',
+      'DRY FISH': '/dryfish',
+    };
+    
+    navigate(categoryRoutes[categoryLabel] || '/');
+  };
 
   const uniqueWays = [
     { icon: '🍣', title: 'Freshly cut', desc: 'After your order' },
@@ -80,7 +98,7 @@ function Home({ onSignInClick, user, onProfileClick, onCategoryClick }) {
       </div> */}
       
       {/* Header with user */}
-      <Header onSignInClick={onSignInClick} user={user} onProfileClick={onProfileClick} />
+      <Header user={user} />
       
       {/* Category Menu  if want you can add the this */}
       {/* <div className="category-menu-wrapper">
@@ -141,7 +159,7 @@ function Home({ onSignInClick, user, onProfileClick, onCategoryClick }) {
             <div 
               className="shop-category-card" 
               key={idx}
-              onClick={() => onCategoryClick(cat.label)}
+              onClick={() => handleCategoryClick(cat.label)}
               style={{ cursor: 'pointer' }}
             >
               <img src={cat.img} alt={cat.label} />
@@ -182,7 +200,8 @@ function Home({ onSignInClick, user, onProfileClick, onCategoryClick }) {
         <div className="products-list">
           {[img2, img3, img4].map((product, idx) => (
             <div className="product-card" key={idx}>
-              <img src={product} alt="Fish Product" />
+              <img src={product} alt="Fish Product" />+
+              
               <h3>Premium Fish {idx + 1}</h3>
               <p>₹{299 + idx * 50}</p>
               <button>Add to Cart</button>
@@ -195,11 +214,11 @@ function Home({ onSignInClick, user, onProfileClick, onCategoryClick }) {
       <section className="about-section">
         <div className="about-content-wrapper">
           <div className="about-img-frame">
-            <img src={img5} alt="NP Fish Company" className="about-img" />
+            <center><img src={img5} alt="NP Fish Company" className="about-img" style={{display:'flex',alignContent:'center'}}/></center>
           </div>
-          <div className="about-info">
+          <center><div className="about-info">
             <h2 className="about-title">About NP Fish Company</h2>
-            <p className="about-desc">
+            <p className="about-desc" style={{textAlign:'center',fontFamily :'"Segoe UI", Tahoma, Geneva, Verdana, sans-serif',fontSize:'1.1rem',color:'#333'}}>
               NP Fish Company is dedicated to delivering the freshest, highest quality seafood directly from the ocean to your plate. Our commitment to excellence means every fish is carefully selected, freshly cut after your order, and delivered with care. We source locally and ensure our products are chemical-free, safe, and healthy for your family. With a wide variety of sea fish, freshwater fish, crabs, prawns, fillets, combos, and more, we make it easy for you to enjoy premium seafood at the best prices. Experience the difference with NP Fish Company—where freshness and quality come first!
             </p>
             <ul className="about-list">
@@ -209,7 +228,7 @@ function Home({ onSignInClick, user, onProfileClick, onCategoryClick }) {
               <li>Fast delivery and excellent service</li>
               <li>Wide variety for every taste</li>
             </ul>
-          </div>
+          </div></center>
         </div>
       </section>
 
@@ -271,7 +290,7 @@ function Home({ onSignInClick, user, onProfileClick, onCategoryClick }) {
       <section className="service-locations">
         <h2>Our Service Locations</h2>
         <p style={{maxWidth:'700px',margin:'16px auto',fontSize:'1.1rem',color:'#333'}}>
-          कराड, इस्लामपूर, विटा, पलूस, वरणा-कोडोली, सातारा, सांगोला, उरगांव, कोल्हापूर, रंकाळा, कोल्हापूर, रेठारे, कराड
+          कराड, इस्लामपूर, विटा, पलूस, वरणा-कोडोली, सातारा, सांगोला, उरगांव, कोल्हापूर, रंकाळा, कोल्हापूर, रेठारे
         </p>
       </section>
 

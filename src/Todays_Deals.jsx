@@ -365,12 +365,12 @@ function Footer() {
 }
 
 // ---------------- MAIN APP ----------------
-function Todays_Deals() {
+function Todays_Deals({ onBack }) {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
     <BrowserRouter>
-     <Header/>
+     <Header onHomeClick={onBack}/>
       <CartProvider>
         <>
         

@@ -1,10 +1,14 @@
-import React, { useState } from "react";
+import React, { useState } from "react"; 
+import { useCart } from "./context/CartContext"; // Import the useCart hook
+import { Link } from "react-router-dom";
 import { Home, ShoppingBag, Tag, Phone, User, LogIn, Search, ShoppingCart } from "lucide-react";
 import logo from "./assets/logo.png";
 import "./Header.css";
 
-export default function Header({ onSignInClick, user, onProfileClick }) {
+export default function Header({ user }) {
   const [query, setQuery] = useState("");
+  const { state } = useCart(); // Access the cart state
+  const count = state.items.reduce((s, i) => s + (i.qty || 0), 0); // Calculate total items in cart
 
   const products = [
     "Fresh Salmon",
@@ -28,8 +32,10 @@ export default function Header({ onSignInClick, user, onProfileClick }) {
       <header className="main-header">
         {/* Logo + Brand */}
         <div className="header-left">
-          <img src={logo} alt="NP Fish Company Logo" className="logo-img" />
-          <div className="brand-title">NP Fish Company</div>
+          <Link to="/" className="logo-link">
+            <img src={logo} alt="NP Fish Company Logo" className="logo-img" />
+            <div className="brand-title">NP Fish Company</div>
+          </Link>
         </div>
 
         {/* Search Bar */}
@@ -48,26 +54,26 @@ export default function Header({ onSignInClick, user, onProfileClick }) {
 
         {/* Navigation */}
         <nav className="header-nav">
-          <a href="#" className="header-link"><Home size={18} /> Home</a>
-          <a href="#" className="header-link"><ShoppingBag size={18} /> Shop</a>
-          <a href="#" className="header-link"><Tag size={18} /> Offers</a>
-          <a href="#" className="header-link"><Phone size={18} /> Contact</a>
+          <Link to="/" className="header-link"><Home size={18} /> Home</Link>
+          <Link to="/shop" className="header-link"><ShoppingBag size={18} /> Shop</Link>
+          <Link to="/offers" className="header-link"><Tag size={18} /> Offers</Link>
+          <Link to="/contact" className="header-link"><Phone size={18} /> Contact</Link>
           
           {/* Profile / Sign-in */}
           {user ? (
-            <span className="header-link profile-btn" onClick={onProfileClick}>
+            <Link to="/profile" className="header-link profile-btn">
               <User size={18} /> {user}
-            </span>
+            </Link>
           ) : (
-            <a href="#" className="header-link" onClick={onSignInClick}>
+            <Link to="/login" className="header-link">
               <LogIn size={18} /> Sign In
-            </a>
+            </Link>
           )}
 
           {/* Cart */}
           <a href="#" className="header-link cart-link">
             <ShoppingCart size={20} />
-            <span className="cart-badge">3</span>
+            <span className="cart-badge">0</span>
           </a>
         </nav>
       </header>

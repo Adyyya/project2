@@ -328,13 +328,13 @@ const products = [
 ];
 
 // ---------------- MAIN APP ----------------
-function Prawns() {
+function Prawns({ onBack }) {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
     <CartProvider>
       <>
-      <Header/>
+      <Header onHomeClick={onBack}/>
         <ProductGrid products={products} />
         <CartButton onToggle={() => setCartOpen((s) => !s)} />
         <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />

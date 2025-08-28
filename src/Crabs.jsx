@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import { BrowserRouter } from "react-router-dom";
 import {
   ShoppingCartIcon,
 } from "@heroicons/react/24/solid";
 import simg from "./assets/cimg1.png";
 import simg2 from "./assets/cimg2.png";
 import simg4 from "./assets/cimg4.png";
+import Header from "./Header";
 
 // ---------------- CART CONTEXT ----------------
 const CartContext = React.createContext({ state: { items: [] }, dispatch: () => {} });
@@ -132,7 +132,7 @@ function CartPanel({ open, onClose }) {
       {/* Body */}
       <div style={{ flex: 1, padding: 12, overflowY: "auto" }}>
         {state.items.length === 0 ? (
-          <div style={{ textAlign: "center", color: "#6b7280", marginTop: 40 }}>Cart is empty</div>
+          <div style={{ textAlign: "center", color: "##6b7280", marginTop: 40 }}>Cart is empty</div>
         ) : (
           state.items.map((it) => (
             <div key={it.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14, borderBottom: "1px solid #f1f5f9", paddingBottom: 8 }}>
@@ -241,13 +241,14 @@ const products = [
 ];
 
 // ---------------- MAIN APP ----------------
-function Crabs() {
+function Crabs({ onBack }) {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
     <BrowserRouter>
       <CartProvider>
         <div style={{ background: "#f6faf8", minHeight: "100vh" }}>
+          <Header onHomeClick={onBack} />
           <ProductGrid products={products} />
           <CartButton onToggle={() => setCartOpen((s) => !s)} />
           <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />

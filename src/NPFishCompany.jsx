@@ -4,8 +4,21 @@ import simg3 from "./assets/simg2.png";
 import simg4 from "./assets/simg4.png"; 
 import simg5 from "./assets/fimg5.png";
 import simg6 from "./assets/simg.png";
-const NPFishCompany = () => {
+import Header from "./Header";
+import Footer from "./Footer";
+
+const NPFishCompany = ({ onBack, user, onProfileClick }) => {
   return (
+    <>
+    <Header 
+      onHomeClick={onBack}
+      user={user}
+      onProfileClick={onProfileClick}
+      onSignInClick={() => {}} // Will need to be implemented if needed
+      onOffersClick={() => {}} // Empty function since we're already on offers page
+      onContactClick={() => {}} // Will need to be implemented if needed
+      onShopClick={() => {}} // Will need to be implemented if needed
+    />
     <div className="npfish-container">
       <h1 className="npfish-heading">
         Relish the real
@@ -67,6 +80,8 @@ const NPFishCompany = () => {
         <a href="tel:9020022222">📞 90200 22222</a>
       </div>
     </div>
+    <Footer />
+    </>
   );
 };
 

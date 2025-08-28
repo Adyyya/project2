@@ -359,14 +359,14 @@ const products = [
 ];
 
 // ---------------- MAIN APP ----------------
-function FreshWaterFish() {
+function FreshWaterFish({ onBack }) {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
     <CartProvider>
       <>
         {/* ✅ Fixed: Header goes here */}
-        <Header />
+        <Header onHomeClick={onBack} />
         <ProductGrid products={products} />
         <CartButton onToggle={() => setCartOpen((s) => !s)} />
         <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />

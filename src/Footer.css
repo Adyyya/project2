@@ -1,6 +1,6 @@
 /* Footer Section Styling */
 .footer-section {
-  background: #111;
+  background: linear-gradient(90deg, #0d47a1, #1976d2);
   color: #fff;
   padding: 48px 0 32px 0;
   font-family: 'Poppins', Arial, sans-serif;

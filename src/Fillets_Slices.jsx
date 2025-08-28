@@ -18,6 +18,7 @@ import simg7 from "./assets/fimg7.png";
 import simg8 from "./assets/fimg8.png";
 import simg9 from "./assets/fimg9.png";
 import simg10 from "./assets/fimg10.png";
+import Header from "./Header";
 
 
 // ---------------- CART CONTEXT ----------------
@@ -377,7 +378,7 @@ function Footer() {
 }
 
 // ---------------- MAIN APP ----------------
-function Fillets_Slices() {
+function Fillets_Slices({ onBack }) {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
@@ -385,6 +386,7 @@ function Fillets_Slices() {
       <CartProvider>
         <>
           <style>{globalCSS}</style>
+          <Header onHomeClick={onBack} />
           <CategoryBar />
           <ProductGrid />
           <CartButton onToggle={() => setCartOpen((s) => !s)} />

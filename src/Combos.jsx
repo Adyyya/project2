@@ -19,6 +19,8 @@ import simg9 from "./assets/cbimg9.png";
 import simg10 from "./assets/cbimg10.png";
 import simg11 from "./assets/cbimg11.png";
 import simg12 from "./assets/cbimg12.png";
+import  Header from "./Header.jsx"
+import Footer from "./Footer.jsx";
 
 // ---------------- CART CONTEXT ----------------
 const CartContext = React.createContext({ state: { items: [] }, dispatch: () => {} });
@@ -638,30 +640,15 @@ function ProductGrid() {
 }
 
 // ---------------- FOOTER ----------------
-function Footer() {
-  return (
-    <footer style={{
-      background: "#fff",
-      padding: "20px 0",
-      marginTop: 30,
-      borderTop: "1px solid #e6eef0",
-      color: "#6b7280",
-      fontSize: 13,
-      textAlign: "center"
-    }}>
-      <div style={{ maxWidth: 1150, margin: "0 auto", padding: "0 16px" }}>
-        © {new Date().getFullYear()} NP Fish Company — sample UI
-      </div>
-    </footer>
-  );
-}
+
 
 // ---------------- MAIN APP ----------------
-function Combos() {
+function Combos({ onBack }) {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
     <BrowserRouter>
+    <Header onHomeClick={onBack}/>
       <CartProvider>
         <>
           <style>{globalCSS}</style>
